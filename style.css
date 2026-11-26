@@ -1,0 +1,143 @@
+/* ==========================================================================
+   SpendWise – styles
+   All classes are prefixed with "et-" so they never clash with other CSS.
+   ========================================================================== */
+.et-app {
+  --bg: #f3f5fb;
+  --panel: #ffffff;
+  --text: #1c2237;
+  --muted: #7a8299;
+  --line: #e6e9f2;
+  --primary: #6c5ce7;
+  --income: #10b981;
+  --expense: #f43f5e;
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(40, 50, 100, 0.08);
+
+  min-height: 100vh;
+  padding: 24px 16px 40px;
+  background:
+    radial-gradient(900px 400px at 10% -10%, #e1dcff 0%, transparent 60%),
+    radial-gradient(800px 400px at 100% 0%, #d3f5e8 0%, transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  box-sizing: border-box;
+}
+.et-app *, .et-app *::before, .et-app *::after { box-sizing: border-box; }
+.et-app > * { max-width: 1180px; margin-left: auto; margin-right: auto; }
+
+/* ---------- header ---------- */
+.et-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+.et-brand { display: flex; align-items: center; gap: 14px; }
+.et-logo {
+  width: 48px; height: 48px; display: grid; place-items: center; font-size: 24px;
+  border-radius: 14px; background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+  box-shadow: 0 8px 20px rgba(108, 92, 231, 0.35);
+}
+.et-header h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }
+.et-header p { margin: 2px 0 0; color: var(--muted); font-size: 0.85rem; }
+.et-badge {
+  font-size: 0.75rem; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+  background: #fff; border: 1px solid var(--line); color: var(--muted); white-space: nowrap;
+}
+.et-badge.online { color: #047857; background: #d1fae5; border-color: #a7f3d0; }
+.et-badge.demo { color: #b45309; background: #fef3c7; border-color: #fde68a; }
+
+/* ---------- summary cards ---------- */
+.et-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+.et-card {
+  display: flex; flex-direction: column; gap: 6px; padding: 22px; border-radius: var(--radius);
+  background: var(--panel); box-shadow: var(--shadow); position: relative; overflow: hidden;
+}
+.et-card strong { font-size: 1.9rem; letter-spacing: -0.02em; }
+.et-card small { color: var(--muted); }
+.et-card-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+.et-card::after {
+  content: ""; position: absolute; right: -30px; top: -30px; width: 110px; height: 110px;
+  border-radius: 50%; opacity: 0.12; background: currentColor;
+}
+.et-card-income { color: var(--income); }
+.et-card-expense { color: var(--expense); }
+.et-card-income strong, .et-card-expense strong { color: var(--text); }
+.et-card-balance {
+  color: #fff; background: linear-gradient(135deg, #6c5ce7, #4834d4);
+}
+.et-card-balance strong { color: #fff; }
+.et-card-balance small, .et-card-balance .et-card-label { color: rgba(255, 255, 255, 0.8); }
+.et-card-balance::after { background: #fff; opacity: 0.12; }
+
+/* ---------- layout ---------- */
+.et-grid { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
+.et-history { grid-column: 1 / -1; }
+.et-panel { background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; }
+.et-panel h2 { margin: 0 0 16px; font-size: 1.1rem; }
+.et-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.et-panel-head h2 { margin: 0; }
+
+/* ---------- form ---------- */
+#txForm { display: flex; flex-direction: column; gap: 14px; }
+#txForm label { display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+.et-optional { font-weight: 400; opacity: 0.7; }
+.et-app input, .et-app select {
+  width: 100%; font: inherit; font-size: 0.95rem; color: var(--text); background: #f8f9fd;
+  border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 13px; outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.et-app input:focus, .et-app select:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.12); background: #fff; }
+
+.et-toggle { display: grid; grid-template-columns: 1fr 1fr; background: #f0f2f9; padding: 4px; border-radius: 14px; gap: 4px; }
+.et-toggle-btn { border: 0; background: transparent; padding: 10px; border-radius: 11px; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer; transition: all 0.15s; }
+.et-toggle-btn.active.expense { background: var(--expense); color: #fff; box-shadow: 0 6px 14px rgba(244, 63, 94, 0.3); }
+.et-toggle-btn.active.income { background: var(--income); color: #fff; box-shadow: 0 6px 14px rgba(16, 185, 129, 0.3); }
+
+.et-form-actions { display: flex; gap: 10px; margin-top: 4px; }
+.et-btn { border: 0; font: inherit; font-weight: 600; padding: 12px 18px; border-radius: 12px; cursor: pointer; transition: transform 0.1s, box-shadow 0.15s, background 0.15s; }
+.et-btn:active { transform: scale(0.98); }
+.et-btn-primary { flex: 1; color: #fff; background: linear-gradient(135deg, #6c5ce7, #5a48e0); box-shadow: 0 8px 18px rgba(108, 92, 231, 0.35); }
+.et-btn-primary:hover { box-shadow: 0 10px 22px rgba(108, 92, 231, 0.45); }
+.et-btn-ghost { background: #f0f2f9; color: var(--muted); }
+.et-error { margin: 0; color: var(--expense); font-size: 0.85rem; }
+
+/* ---------- charts ---------- */
+.et-tabs { display: inline-flex; background: #f0f2f9; padding: 4px; border-radius: 12px; gap: 4px; }
+.et-tab { border: 0; background: transparent; font: inherit; font-size: 0.82rem; font-weight: 600; color: var(--muted); padding: 7px 12px; border-radius: 9px; cursor: pointer; }
+.et-tab.active { background: #fff; color: var(--primary); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+.et-chart-wrap { position: relative; height: 340px; display: grid; place-items: center; }
+.et-chart-wrap canvas { max-height: 340px; }
+
+/* ---------- history ---------- */
+.et-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.et-filters input, .et-filters select { width: auto; padding: 8px 12px; font-size: 0.85rem; }
+.et-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.et-item { display: flex; align-items: center; gap: 14px; padding: 14px 4px; border-bottom: 1px solid var(--line); }
+.et-item:last-child { border-bottom: 0; }
+.et-icon { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 14px; font-size: 20px; }
+.et-icon.expense { background: #ffe4ea; }
+.et-icon.income { background: #d1fae5; }
+.et-info { flex: 1; min-width: 0; }
+.et-info b { display: block; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.et-info span { font-size: 0.8rem; color: var(--muted); }
+.et-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #eef0fb; color: var(--primary); font-size: 0.72rem; font-weight: 600; margin-right: 6px; }
+.et-amount { font-weight: 700; font-size: 1rem; white-space: nowrap; }
+.et-amount.expense { color: var(--expense); }
+.et-amount.income { color: var(--income); }
+.et-actions { display: flex; gap: 4px; }
+.et-icon-btn { border: 0; background: #f0f2f9; width: 34px; height: 34px; border-radius: 10px; cursor: pointer; font-size: 15px; transition: background 0.15s; }
+.et-icon-btn:hover { background: #e2e6f5; }
+.et-icon-btn.del:hover { background: #ffe4ea; }
+.et-empty { color: var(--muted); text-align: center; padding: 24px 0; margin: 0; }
+.et-footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 28px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 960px) {
+  .et-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .et-cards { grid-template-columns: 1fr; }
+  .et-header p { display: none; }
+  .et-item { flex-wrap: wrap; }
+  .et-actions { margin-left: auto; }
+  .et-filters { width: 100%; }
+  .et-filters input, .et-filters select { flex: 1; min-width: 100px; }
+}

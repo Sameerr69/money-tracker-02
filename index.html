@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpendWise – Money Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="et-app">
+    <!-- ============ HEADER ============ -->
+    <header class="et-header">
+      <div class="et-brand">
+        <div class="et-logo">💸</div>
+        <div>
+          <h1>SpendWise</h1>
+          <p>Track every coin, own your money</p>
+        </div>
+      </div>
+      <span id="modeBadge" class="et-badge">Connecting…</span>
+    </header>
+
+    <!-- ============ SUMMARY CARDS ============ -->
+    <section class="et-cards">
+      <article class="et-card et-card-balance">
+        <span class="et-card-label">Remaining Balance</span>
+        <strong id="balance">$0.00</strong>
+        <small id="balanceHint">Income minus expenses</small>
+      </article>
+      <article class="et-card et-card-income">
+        <span class="et-card-label">Total Income</span>
+        <strong id="totalIncome">$0.00</strong>
+        <small id="incomeCount">0 transactions</small>
+      </article>
+      <article class="et-card et-card-expense">
+        <span class="et-card-label">Total Expenses</span>
+        <strong id="totalExpense">$0.00</strong>
+        <small id="expenseCount">0 transactions</small>
+      </article>
+    </section>
+
+    <main class="et-grid">
+      <!-- ============ FORM ============ -->
+      <section class="et-panel">
+        <h2 id="formTitle">Add transaction</h2>
+        <form id="txForm" autocomplete="off">
+          <div class="et-toggle" role="group" aria-label="Transaction type">
+            <button type="button" class="et-toggle-btn active expense" data-type="expense">Expense</button>
+            <button type="button" class="et-toggle-btn income" data-type="income">Income</button>
+          </div>
+
+          <label>Amount
+            <input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required />
+          </label>
+
+          <label>Category
+            <select id="category" required></select>
+          </label>
+
+          <label>Date
+            <input id="date" type="date" required />
+          </label>
+
+          <label>Description <span class="et-optional">(optional)</span>
+            <input id="description" type="text" maxlength="80" placeholder="e.g. Lunch with friends" />
+          </label>
+
+          <p id="formError" class="et-error" hidden></p>
+
+          <div class="et-form-actions">
+            <button type="submit" id="submitBtn" class="et-btn et-btn-primary">Add transaction</button>
+            <button type="button" id="cancelBtn" class="et-btn et-btn-ghost" hidden>Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ============ CHARTS ============ -->
+      <section class="et-panel">
+        <div class="et-panel-head">
+          <h2>Insights</h2>
+          <div class="et-tabs">
+            <button class="et-tab active" data-chart="category">By category</button>
+            <button class="et-tab" data-chart="monthly">Monthly</button>
+          </div>
+        </div>
+        <div class="et-chart-wrap">
+          <canvas id="chart"></canvas>
+          <p id="chartEmpty" class="et-empty" hidden>Add an expense to see your chart 📊</p>
+        </div>
+      </section>
+
+      <!-- ============ HISTORY ============ -->
+      <section class="et-panel et-history">
+        <div class="et-panel-head">
+          <h2>Transaction history</h2>
+          <div class="et-filters">
+            <input id="search" type="search" placeholder="Search…" />
+            <select id="filterType">
+              <option value="all">All types</option>
+              <option value="expense">Expenses</option>
+              <option value="income">Income</option>
+            </select>
+            <select id="filterCategory"><option value="all">All categories</option></select>
+          </div>
+        </div>
+        <ul id="list" class="et-list"></ul>
+        <p id="listEmpty" class="et-empty" hidden>No transactions yet. Add your first one! ✨</p>
+      </section>
+    </main>
+
+    <footer class="et-footer">Built with C++17 &amp; Crow · data stored in data.json</footer>
+  </div>
+
+  <!-- Chart.js (when served by the C++ backend) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script src="app.js"></script>
+</body>
+</html>
